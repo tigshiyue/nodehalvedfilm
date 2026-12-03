@@ -15,18 +15,39 @@ void binomial_small() {
     (void)result;
 }
 
+void geometric_sum() {
+    int acc = 0;
+    int term = 1;
+    for (int i = 0; i < 8; ++i) { acc += term; term *= 2; }
+    (void)acc;
+}
+
+void text_contains() {
+    std::string text = "hidden harbor";
+    std::string part = "harbor";
+    bool found = false;
+    for (std::size_t i = 0; i + part.size() <= text.size(); ++i) {
+        bool match = true;
+        for (std::size_t j = 0; j < part.size(); ++j) {
+            if (text[i + j] != part[j]) { match = false; break; }
+        }
+        if (match) { found = true; break; }
+    }
+    (void)found;
+}
+
 extern "C" int swift_grove();
-extern "C" void still_cove();
-extern "C" void lucid_hollow();
-extern "C" void serene_delta();
-extern "C" void swift_thicket();
+extern "C" void quiet_willow();
+extern "C" void quiet_summit();
+extern "C" void noble_maple();
 
 int main() {
     integer_sqrt();
     binomial_small();
-    still_cove();
-    lucid_hollow();
-    serene_delta();
-    swift_thicket();
+    geometric_sum();
+    text_contains();
+    quiet_willow();
+    quiet_summit();
+    noble_maple();
     return swift_grove();
 }
